@@ -294,6 +294,10 @@ public class BinaryTree {
                 actual = rotateRightLeft(actual);
             }
         }
+        // Si hubo rotación, se revisa otra vez: el nodo que bajó puede seguir desbalanceado
+        if (Math.abs(fe) > 1) {
+            actual = balanceAux(actual);
+        }
         return actual;
     }
 
